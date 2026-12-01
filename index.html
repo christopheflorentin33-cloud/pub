@@ -811,6 +811,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   var CAMPAIGNS = [
     {
+      id:66,
+      slug:"lingone",
+      category:["marques"],
+      title:"LINGONE",
+      sector:"Brasseur de légendes",
+      vignette:"images/vignettes/campagne_66_vignette.jpg",
+      visuels:[
+        {num:1,ratio:"portrait",src:"images/campagne_66/campagne_66_visuel_1.jpg"},
+        {num:2,ratio:"portrait",src:"images/campagne_66/campagne_66_visuel_2.jpg"},
+        {num:3,ratio:"portrait",src:"images/campagne_66/campagne_66_visuel_3.jpg"},
+        {num:4,ratio:"paysage",src:"images/campagne_66/campagne_66_visuel_4.jpg"},
+        {num:5,ratio:"paysage",src:"images/campagne_66/campagne_66_visuel_5.jpg"},
+        {num:6,ratio:"paysage",src:"images/campagne_66/campagne_66_visuel_6.jpg"}
+      ]
+    },
+    {
       id:62,
       slug:"diagate-chasse-gardee",
       category:["marques","luxe"],
@@ -1538,6 +1554,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   });
   // Briefs de création autonome : intentions personnelles, non commanditées.
   var CREATIVE_BRIEFS = {
+  "66": {
+    "Contexte": "LINGONE puise dans l’héritage celtique des Lingons et dans le terroir de la Haute-Marne.",
+    "Problématique de communication": "Comment donner une identité commune aux bières, à leurs étiquettes, aux légendes qui les accompagnent et au territoire dont elles s’inspirent ?",
+    "Objectif créatif": "Relier le produit, son étiquette, sa légende et le territoire haut-marnais dans une même identité visuelle.",
+    "Parti pris créatif": "Faire sortir la légende de la bouteille. Des filaments dorés rayonnent depuis sa base et relient la bouteille au paysage. Forêts, reliefs, roches et eau composent un univers naturel et minéral au rendu haut de gamme. Korax est associé au corbeau, Kerva à la biche blanche et Artha à l’ours.",
+    "Déclinaisons envisagées": "Trois affiches, une insertion magazine, un affichage sur le lieu de vente, une déclinaison événementielle et un slideshow mettant en scène Kerva."
+  },
   "65": {
     "Contexte": "Au Millénaire, restaurant gastronomique à Reims, le dressage donne à chaque plat une composition singulière. La campagne prend cette écriture visuelle comme point de départ.",
     "Problématique de communication": "Comment faire reconnaître la table du Millénaire tout en donnant à chaque plat sa propre identité visuelle ?",
@@ -1916,8 +1939,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       '" alt="Campagne ' + campaignNum + ' vignette"></div>';
   }
 
-  function slideShowImageTile(slideNum){
-    var imagePath = "images/slideshow/slideshow_" + slideNum + ".jpg";
+  function slideShowImageTile(slideNum,src){
+    var imagePath = src || "images/slideshow/slideshow_" + slideNum + ".jpg";
 
     return '<div class="art-tile"><img src="' + imagePath +
       '" alt="Slideshow ' + slideNum + '"></div>';
@@ -2040,6 +2063,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* Accueil */
   function renderHome(){
     var heroSlides = [
+      {num:66,label:"LINGONE — Brasseur de légendes",src:"images/slideshow/campagne_66_slideshow.jpg"},
       {num:63,label:"Les Toiles du Large"},
       {num:3,label:"Banque SG"},
       {num:8,label:"Nespresso"},
@@ -2052,7 +2076,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       return '<div class="hero-slide' +
         (i === 0 ? ' active' : '') +
         '" data-slide="' + i + '">' +
-        slideShowImageTile(slide.num) +
+        slideShowImageTile(slide.num,slide.src) +
         '</div>';
     }).join("");
 
