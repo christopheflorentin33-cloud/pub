@@ -811,6 +811,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   var CAMPAIGNS = [
     {
+      id:67,
+      slug:"thienot",
+      category:["marques","alimentation","luxe"],
+      title:"Champagne Thiénot",
+      sector:"La nature pour écrin.",
+      vignette:"images/vignettes/campagne_67_vignette.jpg",
+      visuels:[
+        {num:1,ratio:"portrait",src:"images/campagne_67/campagne_67_visuel_1.jpg"},
+        {num:2,ratio:"portrait",src:"images/campagne_67/campagne_67_visuel_2.jpg"},
+        {num:3,ratio:"portrait",src:"images/campagne_67/campagne_67_visuel_3.jpg"},
+        {num:4,ratio:"paysage",src:"images/campagne_67/campagne_67_visuel_4.jpg"},
+        {num:5,ratio:"portrait",src:"images/campagne_67/campagne_67_visuel_5.jpg"},
+        {num:6,ratio:"portrait",src:"images/campagne_67/campagne_67_visuel_6.jpg"}
+      ]
+    },
+    {
       id:66,
       slug:"lingone",
       category:["marques"],
@@ -1554,6 +1570,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   });
   // Briefs de création autonome : intentions personnelles, non commanditées.
   var CREATIVE_BRIEFS = {
+  "67": {
+    "Contexte": "Valoriser l’identité de la Maison Thiénot à travers une campagne associant la noblesse du champagne à la richesse des matières naturelles.",
+    "Problématique de communication": "Comment exprimer la préciosité du champagne tout en affirmant son lien avec la nature et ses origines ?",
+    "Objectif créatif": "Faire de la nature un écrin d’exception et inscrire la Maison Thiénot dans un univers de luxe naturel, au-delà du simple coffret cadeau.",
+    "Parti pris créatif": "La bouteille, présentée dans un coffret rouge aux couleurs de la Maison, épouse les contours d’une matière naturelle sculptée à sa silhouette. Trois univers déclinent la même composition : la craie champenoise, expression du terroir et des origines ; la nacre, expression de la finesse et de la préciosité ; les pétales de roses, expression de la délicatesse et de la dimension sensorielle. Chaque matière se prolonge à l’extérieur du coffret, révélant son origine naturelle et renforçant la narration visuelle. Un traitement photographique premium, une composition épurée et des jeux d’ombres et de lumière propres à chaque matière distinguent les visuels. Le rouge constitue le fil conducteur de la campagne, signée « La nature pour écrin. »",
+    "Déclinaisons envisagées": "Trois affiches portrait, une insertion en pleine page dans un magazine consacré au tourisme en Champagne, une affichette cartonnée chez un caviste, une affiche sur un parcours de visite de caves et un slideshow pour le portfolio. Presse, affichage, communication digitale et publicité sur le lieu de vente."
+  },
   "66": {
     "Contexte": "LINGONE puise dans l’héritage celtique des Lingons et dans le terroir de la Haute-Marne.",
     "Problématique de communication": "Comment donner une identité commune aux bières, à leurs étiquettes, aux légendes qui les accompagnent et au territoire dont elles s’inspirent ?",
@@ -2063,6 +2086,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* Accueil */
   function renderHome(){
     var heroSlides = [
+      {num:67,label:"Champagne Thiénot — La nature pour écrin.",src:"images/slideshow/campagne_67_slideshow.jpg"},
       {num:66,label:"LINGONE — Brasseur de légendes",src:"images/slideshow/campagne_66_slideshow.jpg"},
       {num:63,label:"Les Toiles du Large"},
       {num:3,label:"Banque SG"},
