@@ -496,7 +496,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .campaign-intro .detail-head{padding:0;margin:0;max-width:none;}
   .campaign-intro .detail-head h1{margin:8px 0 10px;font-size:clamp(2.5rem,4.5vw,4.3rem);line-height:1.08;overflow-wrap:break-word;}
   .campaign-intro .detail-head .sector{font-family:var(--font-display);font-weight:700;font-size:clamp(1.35rem,2.2vw,2.05rem);line-height:1.25;margin:0;max-width:20ch;color:var(--ink-soft);}
-  .campaign-animation{display:block;width:auto;height:min(72vh,900px);max-width:100%;object-fit:contain;aspect-ratio:auto;background:transparent;margin:24px auto 0;}
+  /* Dalton : identité resserrée pour libérer la place de la vidéo portrait */
+  .campaign-intro .detail-head.dalton-detail h1{font-size:clamp(1.65rem,2.7vw,2.45rem);line-height:1.12;margin:7px 0 6px;}
+  .campaign-intro .detail-head.dalton-detail .sector{font-size:clamp(1.05rem,1.45vw,1.3rem);line-height:1.25;max-width:none;margin:0;}
+  .campaign-animation{display:block;width:auto;height:min(62vh,680px);max-width:100%;aspect-ratio:auto;object-fit:contain;background:transparent;margin:20px 0 0;}
   .campaign-intro .creative-brief{max-width:none;margin:0;padding:0;min-width:0;}
   .campaign-intro .creative-brief-inner{max-width:none;padding:11px 0 12px;}
   .campaign-intro .creative-brief h2{font-size:1.2rem;}
@@ -811,38 +814,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var CAMPAIGNS = [
-    {
-      id:67,
-      slug:"thienot",
-      category:["marques","alimentation","luxe"],
-      title:"Champagne Thiénot",
-      sector:"La nature pour écrin.",
-      vignette:"images/vignettes/campagne_67_vignette.jpg",
-      visuels:[
-        {num:1,ratio:"portrait",src:"images/campagne_67/campagne_67_visuel_1.jpg"},
-        {num:2,ratio:"portrait",src:"images/campagne_67/campagne_67_visuel_2.jpg"},
-        {num:3,ratio:"portrait",src:"images/campagne_67/campagne_67_visuel_3.jpg"},
-        {num:4,ratio:"paysage",src:"images/campagne_67/campagne_67_visuel_4.jpg"},
-        {num:5,ratio:"portrait",src:"images/campagne_67/campagne_67_visuel_5.jpg"},
-        {num:6,ratio:"portrait",src:"images/campagne_67/campagne_67_visuel_6.jpg"}
-      ]
-    },
-    {
-      id:66,
-      slug:"lingone",
-      category:["marques"],
-      title:"LINGONE",
-      sector:"Brasseur de légendes",
-      vignette:"images/vignettes/campagne_66_vignette.jpg",
-      visuels:[
-        {num:1,ratio:"portrait",src:"images/campagne_66/campagne_66_visuel_1.jpg"},
-        {num:2,ratio:"portrait",src:"images/campagne_66/campagne_66_visuel_2.jpg"},
-        {num:3,ratio:"portrait",src:"images/campagne_66/campagne_66_visuel_3.jpg"},
-        {num:4,ratio:"paysage",src:"images/campagne_66/campagne_66_visuel_4.jpg"},
-        {num:5,ratio:"paysage",src:"images/campagne_66/campagne_66_visuel_5.jpg"},
-        {num:6,ratio:"paysage",src:"images/campagne_66/campagne_66_visuel_6.jpg"}
-      ]
-    },
     {
       id:62,
       slug:"diagate-chasse-gardee",
@@ -1571,20 +1542,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   });
   // Briefs de création autonome : intentions personnelles, non commanditées.
   var CREATIVE_BRIEFS = {
-  "67": {
-    "Contexte": "Valoriser l’identité de la Maison Thiénot à travers une campagne associant la noblesse du champagne à la richesse des matières naturelles.",
-    "Problématique de communication": "Comment exprimer la préciosité du champagne tout en affirmant son lien avec la nature et ses origines ?",
-    "Objectif créatif": "Faire de la nature un écrin d’exception et inscrire la Maison Thiénot dans un univers de luxe naturel, au-delà du simple coffret cadeau.",
-    "Parti pris créatif": "La bouteille, présentée dans un coffret rouge aux couleurs de la Maison, épouse les contours d’une matière naturelle sculptée à sa silhouette. Trois univers déclinent la même composition : la craie champenoise, expression du terroir et des origines ; la nacre, expression de la finesse et de la préciosité ; les pétales de roses, expression de la délicatesse et de la dimension sensorielle. Chaque matière se prolonge à l’extérieur du coffret, révélant son origine naturelle et renforçant la narration visuelle. Un traitement photographique premium, une composition épurée et des jeux d’ombres et de lumière propres à chaque matière distinguent les visuels. Le rouge constitue le fil conducteur de la campagne, signée « La nature pour écrin. »",
-    "Déclinaisons envisagées": "Trois affiches portrait, une insertion en pleine page dans un magazine consacré au tourisme en Champagne, une affichette cartonnée chez un caviste, une affiche sur un parcours de visite de caves et un slideshow pour le portfolio. Presse, affichage, communication digitale et publicité sur le lieu de vente."
-  },
-  "66": {
-    "Contexte": "LINGONE puise dans l’héritage celtique des Lingons et dans le terroir de la Haute-Marne.",
-    "Problématique de communication": "Comment donner une identité commune aux bières, à leurs étiquettes, aux légendes qui les accompagnent et au territoire dont elles s’inspirent ?",
-    "Objectif créatif": "Relier le produit, son étiquette, sa légende et le territoire haut-marnais dans une même identité visuelle.",
-    "Parti pris créatif": "Faire sortir la légende de la bouteille. Des filaments dorés rayonnent depuis sa base et relient la bouteille au paysage. Forêts, reliefs, roches et eau composent un univers naturel et minéral au rendu haut de gamme. Korax est associé au corbeau, Kerva à la biche blanche et Artha à l’ours.",
-    "Déclinaisons envisagées": "Trois affiches, une insertion magazine, un affichage sur le lieu de vente, une déclinaison événementielle et un slideshow mettant en scène Kerva."
-  },
   "65": {
     "Contexte": "Au Millénaire, restaurant gastronomique à Reims, le dressage donne à chaque plat une composition singulière. La campagne prend cette écriture visuelle comme point de départ.",
     "Problématique de communication": "Comment faire reconnaître la table du Millénaire tout en donnant à chaque plat sa propre identité visuelle ?",
@@ -1963,8 +1920,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       '" alt="Campagne ' + campaignNum + ' vignette"></div>';
   }
 
-  function slideShowImageTile(slideNum,src){
-    var imagePath = src || "images/slideshow/slideshow_" + slideNum + ".jpg";
+  function slideShowImageTile(slideNum){
+    var imagePath = "images/slideshow/slideshow_" + slideNum + ".jpg";
 
     return '<div class="art-tile"><img src="' + imagePath +
       '" alt="Slideshow ' + slideNum + '"></div>';
@@ -2087,8 +2044,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* Accueil */
   function renderHome(){
     var heroSlides = [
-      {num:67,label:"Champagne Thiénot — La nature pour écrin.",src:"images/slideshow/campagne_67_slideshow.jpg"},
-      {num:66,label:"LINGONE — Brasseur de légendes",src:"images/slideshow/campagne_66_slideshow.jpg"},
       {num:63,label:"Les Toiles du Large"},
       {num:3,label:"Banque SG"},
       {num:8,label:"Nespresso"},
@@ -2101,7 +2056,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       return '<div class="hero-slide' +
         (i === 0 ? ' active' : '') +
         '" data-slide="' + i + '">' +
-        slideShowImageTile(slide.num,slide.src) +
+        slideShowImageTile(slide.num) +
         '</div>';
     }).join("");
 
@@ -2260,17 +2215,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       '<div class="campaign-intro">' +
         '<a class="back-link" href="#/">‹ Toutes les campagnes</a>' +
         '<div class="campaign-intro-grid">' +
-          '<div class="detail-head">' +
+          '<div class="detail-head' + (c.id === 21 ? ' dalton-detail' : '') + '">' +
             '<div class="idx">' +
               (homeCampaigns.indexOf(c) < 0 ? '' : String(homeCampaigns.indexOf(c) + 1).padStart(2,"0") + ' / ' + homeCampaigns.length) +
             '</div>' +
             '<h1>' + c.title + '</h1>' +
             '<p class="sector">' + c.sector + '</p>' +
-            (c.id === 66 ? '<video class="campaign-animation" autoplay muted loop playsinline preload="auto" aria-label="Animation de la campagne LINGONE"><source src="animation/campagne-66.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la vidéo.</video>' : '') +
-            (c.id === 62 ? '<video class="campaign-animation" autoplay muted loop playsinline preload="auto" aria-label="Animation de la campagne DIAGATE"><source src="animation/diagate-chasse-gardee.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la vidéo.</video>' : '') +
-            (c.id === 45 ? '<video class="campaign-animation" autoplay muted loop playsinline preload="auto" aria-label="Animation de la campagne Bose"><source src="animation/bose-life-amplified.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la vidéo.</video>' : '') +
             (c.id === 21 ? '<video class="campaign-animation" autoplay muted loop playsinline preload="auto" aria-label="Animation de la campagne Dalton Smokehouse"><source src="animation/dalton-smokehouse.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la vidéo.</video>' : '') +
-            (c.id === 18 ? '<video class="campaign-animation" autoplay muted loop playsinline preload="auto" aria-label="Animation de la campagne Horace"><source src="animation/horace.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la vidéo.</video>' : '') +
           '</div>' +
           briefHtml +
         '</div>' +
