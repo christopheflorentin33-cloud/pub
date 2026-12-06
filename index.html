@@ -496,6 +496,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .campaign-intro .detail-head{padding:0;margin:0;max-width:none;}
   .campaign-intro .detail-head h1{margin:8px 0 10px;font-size:clamp(2.5rem,4.5vw,4.3rem);line-height:1.08;overflow-wrap:break-word;}
   .campaign-intro .detail-head .sector{font-family:var(--font-display);font-weight:700;font-size:clamp(1.35rem,2.2vw,2.05rem);line-height:1.25;margin:0;max-width:20ch;color:var(--ink-soft);}
+  /* Variante compacte (Dalton Smokehouse) : titre et slogan réduits pour remonter la vidéo sous le titre, à côté du brief */
+  .campaign-intro.is-compact .detail-head h1{font-size:clamp(1.9rem,3.2vw,3rem);line-height:1.1;margin:6px 0 6px;}
+  .campaign-intro.is-compact .detail-head .sector{font-size:clamp(1.05rem,1.6vw,1.4rem);line-height:1.25;max-width:26ch;}
+  .campaign-intro.is-compact .campaign-animation{margin-top:16px;}
   .campaign-animation{display:block;width:auto;height:min(72vh,900px);max-width:100%;object-fit:contain;aspect-ratio:auto;background:transparent;margin:24px auto 0;}
   .campaign-intro .creative-brief{max-width:none;margin:0;padding:0;min-width:0;}
   .campaign-intro .creative-brief-inner{max-width:none;padding:11px 0 12px;}
@@ -2257,7 +2261,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }).join("");
 
     app.innerHTML =
-      '<div class="campaign-intro">' +
+      '<div class="campaign-intro' + (c.id === 21 ? ' is-compact' : '') + '">' +
         '<a class="back-link" href="#/">‹ Toutes les campagnes</a>' +
         '<div class="campaign-intro-grid">' +
           '<div class="detail-head">' +
