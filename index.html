@@ -496,6 +496,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .campaign-intro .detail-head{padding:0;margin:0;max-width:none;}
   .campaign-intro .detail-head h1{margin:8px 0 10px;font-size:clamp(2.5rem,4.5vw,4.3rem);line-height:1.08;overflow-wrap:break-word;}
   .campaign-intro .detail-head .sector{font-family:var(--font-display);font-weight:700;font-size:clamp(1.35rem,2.2vw,2.05rem);line-height:1.25;margin:0;max-width:20ch;color:var(--ink-soft);}
+  .campaign-animation{display:block;width:100%;max-width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:#15161b;margin:24px 0 0;}
   .campaign-intro .creative-brief{max-width:none;margin:0;padding:0;min-width:0;}
   .campaign-intro .creative-brief-inner{max-width:none;padding:11px 0 12px;}
   .campaign-intro .creative-brief h2{font-size:1.2rem;}
@@ -2265,6 +2266,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             '</div>' +
             '<h1>' + c.title + '</h1>' +
             '<p class="sector">' + c.sector + '</p>' +
+            (c.id === 66 ? '<video class="campaign-animation" autoplay muted loop playsinline preload="auto" aria-label="Animation de la campagne LINGONE"><source src="animation/campagne-66.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la vidéo.</video>' : '') +
           '</div>' +
           briefHtml +
         '</div>' +
