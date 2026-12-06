@@ -2221,7 +2221,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             '</div>' +
             '<h1>' + c.title + '</h1>' +
             '<p class="sector">' + c.sector + '</p>' +
-            (c.id === 21 ? '<video class="campaign-animation" autoplay muted loop playsinline preload="auto" aria-label="Animation de la campagne Dalton Smokehouse"><source src="animation/dalton-smokehouse.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la vidéo.</video>' : '') +
+            ({
+              21: '<video class="campaign-animation" autoplay muted loop playsinline preload="auto" aria-label="Animation de la campagne Dalton Smokehouse"><source src="animation/dalton-smokehouse.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la vidéo.</video>',
+              62: '<video class="campaign-animation" autoplay muted loop playsinline preload="auto" aria-label="Animation de la campagne DIAGATE"><source src="animation/diagate-chasse-gardee.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la vidéo.</video>',
+              45: '<video class="campaign-animation" autoplay muted loop playsinline preload="auto" aria-label="Animation de la campagne Bose"><source src="animation/bose-life-amplified.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la vidéo.</video>',
+              18: '<video class="campaign-animation" autoplay muted loop playsinline preload="auto" aria-label="Animation de la campagne Horace"><source src="animation/horace.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la vidéo.</video>'
+            }[c.id] || '') +
           '</div>' +
           briefHtml +
         '</div>' +
