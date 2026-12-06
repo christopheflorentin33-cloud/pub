@@ -2133,7 +2133,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         '<div class="card-meta"><span class="num">' +
         num + ' / ' + homeCampaigns.length +
         '</span><h3>' + c.title +
-        ([66,62,45,21,18,1,26,39].indexOf(c.id) > -1 ? '<span class="tag-anim">campagne animée</span>' : '') +
+        ([66,62,45,21,18,1,26,39,16].indexOf(c.id) > -1 ? '<span class="tag-anim">campagne animée</span>' : '') +
         '</h3><p>' + c.sector + '</p></div></a>';
     }).join("");
 
@@ -2218,11 +2218,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       1: {src:"animation/césar.mp4", label:"César"},
       26: {src:"animation/gaci.mp4", label:"GACI"},
       18: {src:"animation/Horace.mp4", label:"Horace"},
-      39: {src:"animation/nesspresso.mp4", label:"Nespresso"}
+      39: {src:"animation/nesspresso.mp4", label:"Nespresso"},
+      16: {src:"animation/canalplus.mp4", label:"Canal+"}
     };
     var video = videos[c.id];
     if(!video) return "";
-    return '<video class="campaign-animation" autoplay muted loop playsinline controls preload="metadata"'
+    return '<video class="campaign-animation" autoplay muted loop playsinline preload="auto"'
       + ' aria-label="Campagne animée ' + video.label + '">'
       + '<source src="' + video.src + '" type="video/mp4">'
       + 'Votre navigateur ne prend pas en charge la vidéo.</video>';
@@ -2297,10 +2298,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             (c.id === 62 ? '<video class="campaign-animation" autoplay muted loop playsinline preload="auto" aria-label="Animation de la campagne DIAGATE"><source src="animation/diagate-chasse-gardee.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la vidéo.</video>' : '') +
             (c.id === 45 ? '<video class="campaign-animation" autoplay muted loop playsinline preload="auto" aria-label="Animation de la campagne Bose"><source src="animation/bose-life-amplified.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la vidéo.</video>' : '') +
             (c.id === 21 ? '<video class="campaign-animation" autoplay muted loop playsinline preload="auto" aria-label="Animation de la campagne Dalton Smokehouse"><source src="animation/dalton-smokehouse.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la vidéo.</video>' : '') +
+            requestedCampaignVideo(c) +
           '</div>' +
-          (requestedCampaignVideo(c) ?
-            '<div class="campaign-brief-media">' + briefHtml + requestedCampaignVideo(c) + '</div>' :
-            briefHtml) +
+          briefHtml +
         '</div>' +
       '</div>' +
       '<div id="visual-grid" class="visual-grid">' + visualsHtml + '</div>' +
