@@ -224,17 +224,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     position:absolute;
     inset:0;
     opacity:0;
-    transition:opacity .6s ease;
+    transition:opacity .5s ease;
+    pointer-events:none;
   }
-  .hero-slide.active{opacity:1;}
-  .hero-slide .art-tile{
-    position:absolute;
-    inset:0;
+  .hero-slide.active{opacity:1;z-index:1;}
+  .hero-slide .hero-video{
+    display:block;
     width:100%;
     height:100%;
-    aspect-ratio:auto;
+    object-fit:cover;
+    background:var(--ink);
   }
-  .hero-slide img{width:100%;height:100%;object-fit:cover;}
   .hero-caption{
     position:absolute;
     left:24px;
@@ -2113,23 +2113,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   /* Accueil */
   function renderHome(){
+    /* Diaporama d’accueil : cinq vidéos MP4 déposées dans /animation. */
     var heroSlides = [
-      {num:67,label:"Champagne Thiénot — La nature pour écrin.",src:"images/slideshow/campagne_67_slideshow.jpg"},
-      {num:66,label:"LINGONE — Brasseur de légendes",src:"images/slideshow/campagne_66_slideshow.jpg"},
-      {num:63,label:"Les Toiles du Large"},
-      {num:3,label:"Banque SG"},
-      {num:8,label:"Nespresso"},
-      {num:2,label:"Clovis"},
-      {num:5,label:"Apple / Inter-Actif"},
-      {num:6,label:"Krug"}
+      {label:"Horace",src:"animation/horacexl.mp4"},
+      {label:"Dalton Smokehouse",src:"animation/daltonxl.mp4"},
+      {label:"Bière",src:"animation/bièrexl.mp4"},
+      {label:"Nespresso",src:"animation/Nespressoxl.mp4"},
+      {label:"Canal+",src:"animation/canalplusxl.mp4"}
     ];
 
     var slides = heroSlides.map(function(slide,i){
       return '<div class="hero-slide' +
         (i === 0 ? ' active' : '') +
         '" data-slide="' + i + '">' +
-        slideShowImageTile(slide.num,slide.src) +
-        '</div>';
+        '<video class="hero-video" muted playsinline preload="metadata"' +
+        (i === 0 ? ' autoplay' : '') +
+        ' aria-label="Campagne vidéo ' + plainTitle(slide.label) + '">' +
+        '<source src="' + slide.src + '" type="video/mp4">' +
+        '</video></div>';
     }).join("");
 
     var dots = heroSlides.map(function(slide,i){
@@ -2178,7 +2179,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   function initHero(count){
     var idx = 0;
-    var timer = null;
+    var transitioning = false;
     var slides = Array.prototype.slice.call(
       document.querySelectorAll(".hero-slide")
     );
@@ -2187,46 +2188,88 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     );
     var heroEl = document.querySelector(".hero");
 
-    if(!heroEl) return;
+    if(!heroEl || !slides.length) return;
 
-    function show(n){
-      idx = (n + count) % count;
+    var videos = slides.map(function(slide){
+      return slide.querySelector("video");
+    });
 
-      slides.forEach(function(s,i){
-        s.classList.toggle("active",i === idx);
-      });
-
-      dots.forEach(function(d,i){
-        d.classList.toggle("active",i === idx);
-      });
+    function prepareNext(){
+      var next = videos[(idx + 1) % count];
+      if(next && next.preload !== "auto"){
+        next.preload = "auto";
+        try{ next.load(); }catch(e){}
+      }
     }
 
-    dots.forEach(function(d){
-      d.addEventListener("click",function(){
-        show(parseInt(d.dataset.dot,10));
-        restart();
+    function show(n){
+      if(transitioning || count < 2) return;
+      var nextIndex = (n + count) % count;
+      if(nextIndex === idx) return;
+
+      var previousIndex = idx;
+      var previousVideo = videos[previousIndex];
+      var nextVideo = videos[nextIndex];
+      if(!nextVideo) return;
+
+      transitioning = true;
+      try{ nextVideo.currentTime = 0; }catch(e){}
+      nextVideo.muted = true;
+      nextVideo.playsInline = true;
+      var playPromise = nextVideo.play();
+      if(playPromise && typeof playPromise.catch === "function"){
+        playPromise.catch(function(){
+          /* La lecture muette est autorisée par les navigateurs modernes ;
+             en cas de blocage, le clic sur une pastille relance la lecture. */
+        });
+      }
+
+      idx = nextIndex;
+      slides.forEach(function(slide,i){
+        slide.classList.toggle("active",i === idx);
+      });
+      dots.forEach(function(dot,i){
+        dot.classList.toggle("active",i === idx);
+      });
+
+      window.setTimeout(function(){
+        if(previousVideo){
+          previousVideo.pause();
+          try{ previousVideo.currentTime = 0; }catch(e){}
+        }
+        transitioning = false;
+        prepareNext();
+      },520);
+    }
+
+    videos.forEach(function(video,i){
+      if(!video) return;
+      video.muted = true;
+      video.addEventListener("timeupdate",function(){
+        if(i !== idx || transitioning || !isFinite(video.duration)) return;
+        if(video.duration - video.currentTime <= 0.5){
+          show(idx + 1);
+        }
+      });
+      video.addEventListener("ended",function(){
+        if(i === idx && !transitioning) show(idx + 1);
       });
     });
 
-    function tick(){show(idx + 1);}
-    function start(){
-      if(reducedMotion || count < 2) return;
-      timer = setInterval(tick,3000);
-    }
-    function stop(){
-      if(timer) clearInterval(timer);
-    }
-    function restart(){
-      stop();
-      start();
-    }
+    dots.forEach(function(dot){
+      dot.addEventListener("click",function(){
+        var target = parseInt(dot.dataset.dot,10);
+        if(!isNaN(target)) show(target);
+      });
+    });
 
-    heroEl.addEventListener("mouseenter",stop);
-    heroEl.addEventListener("mouseleave",start);
-    heroEl.addEventListener("focusin",stop);
-    heroEl.addEventListener("focusout",start);
-
-    start();
+    var firstVideo = videos[0];
+    if(firstVideo){
+      firstVideo.muted = true;
+      var firstPlay = firstVideo.play();
+      if(firstPlay && typeof firstPlay.catch === "function") firstPlay.catch(function(){});
+    }
+    prepareNext();
   }
 
   /* Vidéos des campagnes animées demandées */
