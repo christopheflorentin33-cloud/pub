@@ -1588,6 +1588,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     homeCampaigns[lehmannIndex] = homeCampaigns[golfIndex];
     homeCampaigns[golfIndex] = campaignTemp;
   }
+  // Échange les positions d'affichage de Champagne Thiénot et de Sécurité routière.
+  var thienotIndex = homeCampaigns.findIndex(function(c){ return c.slug === "thienot"; });
+  var securiteIndex = homeCampaigns.findIndex(function(c){ return c.slug === "securite-routiere"; });
+  if (thienotIndex > -1 && securiteIndex > -1) {
+    var campaignTemp2 = homeCampaigns[thienotIndex];
+    homeCampaigns[thienotIndex] = homeCampaigns[securiteIndex];
+    homeCampaigns[securiteIndex] = campaignTemp2;
+  }
   // Briefs de création autonome : intentions personnelles, non commanditées.
   var CREATIVE_BRIEFS = {
   "67": {
