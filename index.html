@@ -2136,7 +2136,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var slides = heroSlides.map(function(slide,i){
       return '<div class="hero-slide' + (i === 0 ? ' active' : '') +
         '" data-slide="' + i + '">' +
-        '<video class="hero-video" muted playsinline preload="metadata"' +
+        '<video class="hero-video" muted playsinline preload="none"' +
         (i === 0 ? ' autoplay' : '') +
         (slide.fallback ? ' data-fallback="' + slide.fallback + '"' : '') +
         ' aria-label="' + slide.label + '">' +
@@ -2194,9 +2194,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var heroEl = document.querySelector(".hero");
     if(!heroEl || !slides.length) return;
 
+    function prepareVideo(video){
+      if(!video) return;
+      video.preload = "auto";
+      if(video.networkState === 0) video.load();
+    }
+
     function playCurrent(){
       var video = slides[idx].querySelector("video");
       if(!video) return;
+
+      /* Prépare la vidéo active et la suivante, sans charger les six d'un coup. */
+      prepareVideo(video);
+      var nextIndex = (idx + 1) % count;
+      var nextVideo = slides[nextIndex] && slides[nextIndex].querySelector("video");
+      prepareVideo(nextVideo);
+
       video.currentTime = 0;
       var attempt = video.play();
       if(attempt && typeof attempt.catch === "function") attempt.catch(function(){});
@@ -2228,10 +2241,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     dots.forEach(function(dot){
       dot.addEventListener("click",function(){show(parseInt(dot.dataset.dot,10));});
     });
-    heroEl.addEventListener("mouseenter",function(){var v=slides[idx].querySelector("video");if(v)v.pause();});
-    heroEl.addEventListener("mouseleave",function(){var v=slides[idx].querySelector("video");if(v){var p=v.play();if(p&&p.catch)p.catch(function(){});}});
-    heroEl.addEventListener("focusin",function(){var v=slides[idx].querySelector("video");if(v)v.pause();});
-    heroEl.addEventListener("focusout",function(){var v=slides[idx].querySelector("video");if(v){var p=v.play();if(p&&p.catch)p.catch(function(){});}});
     playCurrent();
   }
 
