@@ -2123,7 +2123,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var heroSlides = [
       {label:"Horace",src:"animation/horacexl.mp4"},
       {label:"Dalton Smokehouse",src:"animation/daltonxl.mp4"},
-      {label:"Bière",src:"animation/biere.mp4"},
+      {label:"Bière",src:"animation/biere.mp4",fallback:"animation/bi%C3%A8rexl.mp4"},
       {label:"Nespresso",src:"animation/Nespressoxl.mp4"},
       {label:"Canal+",src:"animation/canalplusxl.mp4"}
     ];
@@ -2132,7 +2132,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       return '<div class="hero-slide' + (i === 0 ? ' active' : '') +
         '" data-slide="' + i + '">' +
         '<video class="hero-video" muted playsinline preload="metadata"' +
-        (i === 0 ? ' autoplay' : '') + ' aria-label="' + slide.label + '">' +
+        (i === 0 ? ' autoplay' : '') +
+        (slide.fallback ? ' data-fallback="' + slide.fallback + '"' : '') +
+        ' aria-label="' + slide.label + '">' +
         '<source src="' + slide.src + '" type="video/mp4">' +
         'Votre navigateur ne prend pas en charge la vidéo.</video></div>';
     }).join("");
@@ -2208,7 +2210,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var video = slide.querySelector("video");
       if(!video) return;
       video.addEventListener("ended",function(){if(i === idx) show(idx + 1);});
-      video.addEventListener("error",function(){if(i === idx) window.setTimeout(function(){if(i === idx) show(idx + 1);},500);});
+      video.addEventListener("error",function(){
+        var fallback = video.getAttribute("data-fallback");
+        if(fallback && !video.dataset.fallbackTried){
+          video.dataset.fallbackTried = "true";
+          var source = video.querySelector("source");
+          if(source){ source.src = fallback; video.load(); return; }
+        }
+        if(i === idx) window.setTimeout(function(){if(i === idx) show(idx + 1);},500);
+      });
     });
     dots.forEach(function(dot){
       dot.addEventListener("click",function(){show(parseInt(dot.dataset.dot,10));});
