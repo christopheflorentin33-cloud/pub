@@ -212,13 +212,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .hero{
     position:relative;
     width:100%;
-    aspect-ratio:21/9;
-    min-height:320px;
+    aspect-ratio:16/9;
+    min-height:420px;
     overflow:hidden;
     background:var(--ink);
   }
   @media(max-width:720px){
-    .hero{aspect-ratio:21/9;min-height:140px;}
+    .hero{aspect-ratio:16/9;min-height:240px;}
   }
   .hero-slide{
     position:absolute;
@@ -232,7 +232,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     display:block;
     width:100%;
     height:100%;
-    object-fit:cover;
+    object-fit:contain;
     background:var(--ink);
   }
   .hero-caption{
@@ -2117,7 +2117,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var heroSlides = [
       {label:"Horace",src:"animation/horacexl.mp4"},
       {label:"Dalton Smokehouse",src:"animation/daltonxl.mp4"},
-      {label:"Bière",src:"animation/bièrexl.mp4"},
+      {label:"Bière",src:"animation/bi%C3%A8rexl.mp4"},
       {label:"Nespresso",src:"animation/Nespressoxl.mp4"},
       {label:"Canal+",src:"animation/canalplusxl.mp4"}
     ];
@@ -2245,6 +2245,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     videos.forEach(function(video,i){
       if(!video) return;
       video.muted = true;
+      video.addEventListener("error",function(){
+        if(i === idx && !transitioning){
+          window.setTimeout(function(){ show(idx + 1); },250);
+        }
+      });
       video.addEventListener("timeupdate",function(){
         if(i !== idx || transitioning || !isFinite(video.duration)) return;
         if(video.duration - video.currentTime <= 0.5){
