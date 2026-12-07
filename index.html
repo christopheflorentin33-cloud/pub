@@ -246,20 +246,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     transform:none;
     transform-origin:center center;
   }
-  /* En portrait sur tablette et mobile : vidéo pleine largeur, sans bandes latérales. */
+  /* En portrait sur tablette et mobile : afficher toute la vidéo sans recadrage.
+     Le bloc reprend le format paysage 16:9 pour éviter toute coupe latérale. */
   @media (orientation:portrait) and (max-width:1024px){
     .hero{
-      aspect-ratio:16/10;
+      aspect-ratio:16/9;
       min-height:0;
     }
     .hero-slide .hero-video{
       width:100%;
       height:100%;
-      object-fit:cover;
+      object-fit:contain;
     }
-  }
-  @media (orientation:portrait) and (max-width:720px){
-    .hero{aspect-ratio:4/3;min-height:0;}
   }
   .hero-caption{
     position:absolute;
