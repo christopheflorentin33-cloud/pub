@@ -1207,8 +1207,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         "sport",
         "loisirs"
       ],
-      "title": "Golf",
-      "sector": "Une infinité de paysages, d’émotions, de rencontres, de coups à jouer.",
+      "title": "FFG",
+      "sector": "Une infinité de…",
+      "homeSector": "Fédération française de golf",
       "visuels": [
         {
           "num": 1,
@@ -1579,6 +1580,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var homeCampaigns = CAMPAIGNS.filter(function(c){
     return ["seeph-2026","club-med","la-compagnie-du-lit"].indexOf(c.slug) === -1;
   });
+  // Échange les positions d'affichage de Lehmann et de la FFG sur l'accueil.
+  var lehmannIndex = homeCampaigns.findIndex(function(c){ return c.slug === "lehmann"; });
+  var golfIndex = homeCampaigns.findIndex(function(c){ return c.slug === "golf"; });
+  if (lehmannIndex > -1 && golfIndex > -1) {
+    var campaignTemp = homeCampaigns[lehmannIndex];
+    homeCampaigns[lehmannIndex] = homeCampaigns[golfIndex];
+    homeCampaigns[golfIndex] = campaignTemp;
+  }
   // Briefs de création autonome : intentions personnelles, non commanditées.
   var CREATIVE_BRIEFS = {
   "67": {
@@ -2134,7 +2143,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         num + ' / ' + homeCampaigns.length +
         '</span><h3>' + c.title +
         ([66,62,45,21,18,1,26,39,16].indexOf(c.id) > -1 ? '<span class="tag-anim">campagne animée</span>' : '') +
-        '</h3><p>' + c.sector + '</p></div></a>';
+        '</h3><p>' + (c.homeSector || c.sector) + '</p></div></a>';
     }).join("");
 
     app.innerHTML =
