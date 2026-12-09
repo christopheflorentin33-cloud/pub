@@ -785,6 +785,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     min-height:44px;
     transition:background .2s,color .2s,border-color .2s;
   }
+  .campaign-animated-cta{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:13px 20px;border-radius:999px;background:var(--burgundy);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.14);transition:transform .2s,box-shadow .2s;}
+  .campaign-animated-cta:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(0,0,0,.2);}
+  .campaign-animated-cta span{font-size:1.2em;}
   .filter-button:hover{border-color:var(--burgundy);color:var(--burgundy);}
   .filter-button[aria-pressed="true"]{
     background:var(--burgundy);
@@ -2197,7 +2200,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         '<div class="card-meta"><span class="num">' +
         num + ' / ' + homeCampaigns.length +
         '</span><h3>' + c.title +
-        ([66,62,45,21,18,1,26,39,16].indexOf(c.id) > -1 ? '<span class="tag-anim">campagne animée</span>' : '') +
+        ([70,66,62,45,21,18,1,26,39,16].indexOf(c.id) > -1 ? '<span class="tag-anim">campagne animée</span>' : '') +
         '</h3><p>' + (c.homeSector || c.sector) + '</p></div></a>';
     }).join("");
 
@@ -2215,6 +2218,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           '<h1>Explorations créatives — imaginaires publicitaires</h1>' +
           '<p class="portfolio-disclaimer"><strong>Projets personnels, non commandés.</strong> Concepts et propositions publicitaires indépendants, sans collaboration ni validation des marques présentées.</p>' +
         '</div>' +
+        '<a class="campaign-animated-cta" href="#/campagne/val-thorens">Campagne animée <span aria-hidden="true">→</span></a>' +
         filterBar("home") +
         '<div id="campaign-grid" class="campaign-grid">' + cards + '</div>' +
       '</section>';
@@ -2283,6 +2287,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* Vidéos des campagnes animées demandées */
   function requestedCampaignVideo(c){
     var videos = {
+      70: {src:"animation/val.mp4", label:"Val Thorens"},
       1: {src:"https://raw.githubusercontent.com/christopheflorentin33-cloud/pub/main/animation/ce%CC%81sar.mp4", label:"César"},
       26: {src:"animation/gaci.mp4", label:"GACI"},
       18: {src:"animation/Horace.mp4", label:"Horace"},
