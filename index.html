@@ -2150,7 +2150,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var slides = heroSlides.map(function(slide,i){
       return '<div class="hero-slide' + (i === 0 ? ' active' : '') +
         '" data-slide="' + i + '">' +
-        '<video class="hero-video" muted playsinline preload="none"' +
+        '<video class="hero-video" muted playsinline preload="' + (i === 0 ? 'auto' : 'none') + '"' +
         (i === 0 ? ' autoplay' : '') +
         (slide.fallback ? ' data-fallback="' + slide.fallback + '"' : '') +
         ' aria-label="' + slide.label + '">' +
@@ -2196,6 +2196,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         filterBar("home") +
         '<div id="campaign-grid" class="campaign-grid">' + cards + '</div>' +
       '</section>';
+
+    /* Aucun bouton global « Campagne animée » au-dessus des filtres :
+       les mentions restent uniquement dans les vignettes de campagnes. */
+    app.querySelectorAll("a,button").forEach(function(el){
+      if(el.closest(".campaign-card")) return;
+      if((el.textContent || "").trim().toLowerCase() === "campagne animée") el.remove();
+    });
 
     initFilters("home");
     initHero(heroSlides.length);
