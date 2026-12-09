@@ -785,9 +785,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     min-height:44px;
     transition:background .2s,color .2s,border-color .2s;
   }
-  .campaign-animated-cta{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:13px 20px;border-radius:999px;background:var(--burgundy);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.14);transition:transform .2s,box-shadow .2s;}
-  .campaign-animated-cta:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(0,0,0,.2);}
-  .campaign-animated-cta span{font-size:1.2em;}
   .filter-button:hover{border-color:var(--burgundy);color:var(--burgundy);}
   .filter-button[aria-pressed="true"]{
     background:var(--burgundy);
@@ -848,22 +845,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var CAMPAIGNS = [
-    {
-      id:70,
-      slug:"val-thorens",
-      category:["marques","loisirs"],
-      title:"Val Thorens",
-      sector:"Au sommet en toute saison.",
-      vignette:"images/vignettes/campagne_70_vignette.jpg",
-      visuels:[
-        {num:1,ratio:"portrait",src:"images/campagne_70/campagne_70_visuel_1.jpg"},
-        {num:2,ratio:"portrait",src:"images/campagne_70/campagne_70_visuel_2.jpg"},
-        {num:3,ratio:"portrait",src:"images/campagne_70/campagne_70_visuel_3.jpg"},
-        {num:4,ratio:"portrait",src:"images/campagne_70/campagne_70_visuel_4.jpg"},
-        {num:5,ratio:"portrait",src:"images/campagne_70/campagne_70_visuel_5.jpg"},
-        {num:6,ratio:"portrait",src:"images/campagne_70/campagne_70_visuel_6.jpg"}
-      ]
-    },
     {
       id:67,
       slug:"thienot",
@@ -1641,13 +1622,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   // Briefs de création autonome : intentions personnelles, non commanditées.
   var CREATIVE_BRIEFS = {
-  "70": {
-    "Contexte": "Val Thorens, domaine de haute altitude, accueille ses visiteurs bien au-delà de la saison d’hiver traditionnelle. La station se vit à 2 300 mètres d’altitude, du printemps à l’été, jusqu’aux fêtes de fin d’année.",
-    "Problématique de communication": "Comment installer Val Thorens comme une destination de toute l’année, quand la montagne reste spontanément associée à la seule saison de ski ?",
-    "Objectif créatif": "Faire de l’altitude une promesse de toutes les saisons et donner à chaque temps fort du calendrier une raison de monter à Val Thorens.",
-    "Parti pris créatif": "Une même composition, déclinée à chaque saison : la trace du skieur dessine une forme dans la neige et accueille un objet emblématique du moment. Un traîneau chargé de cadeaux sous un feu d’artifice à Noël, un brin de muguet au printemps, une citrouille à Halloween. L’été, les skis laissent place au VTT et la trace au sentier. Le slogan « Au sommet en toute saison » reste fixe ; seule la signature change selon le moment : « Magique ! », « Le printemps attendra », « Chassé-croisé de Juillet-Août », « Même pas peur ! ».",
-    "Déclinaisons envisagées": "Quatre affiches portrait, une par temps fort de l’année, un affichage en vitrine d’agence de voyages et une insertion en pleine page dans un magazine, face à un reportage sur la station. Affichage, presse et communication digitale."
-  },
   "67": {
     "Contexte": "Valoriser l’identité de la Maison Thiénot à travers une campagne associant la noblesse du champagne à la richesse des matières naturelles.",
     "Problématique de communication": "Comment exprimer la préciosité du champagne tout en affirmant son lien avec la nature et ses origines ?",
@@ -2164,6 +2138,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* Accueil */
   function renderHome(){
     var heroSlides = [
+      {label:"Val Thorens",src:"animation/valxl.mp4"},
       {label:"Horace",src:"animation/horacexl.mp4"},
       {label:"Dalton Smokehouse",src:"animation/daltonxl.mp4"},
       {label:"Bière",src:"animation/bierexl.mp4"},
@@ -2200,7 +2175,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         '<div class="card-meta"><span class="num">' +
         num + ' / ' + homeCampaigns.length +
         '</span><h3>' + c.title +
-        ([70,66,62,45,21,18,1,26,39,16].indexOf(c.id) > -1 ? '<span class="tag-anim">campagne animée</span>' : '') +
+        ([66,62,45,21,18,1,26,39,16].indexOf(c.id) > -1 ? '<span class="tag-anim">campagne animée</span>' : '') +
         '</h3><p>' + (c.homeSector || c.sector) + '</p></div></a>';
     }).join("");
 
@@ -2218,7 +2193,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           '<h1>Explorations créatives — imaginaires publicitaires</h1>' +
           '<p class="portfolio-disclaimer"><strong>Projets personnels, non commandés.</strong> Concepts et propositions publicitaires indépendants, sans collaboration ni validation des marques présentées.</p>' +
         '</div>' +
-        '<a class="campaign-animated-cta" href="#/campagne/val-thorens">Campagne animée <span aria-hidden="true">→</span></a>' +
         filterBar("home") +
         '<div id="campaign-grid" class="campaign-grid">' + cards + '</div>' +
       '</section>';
@@ -2287,7 +2261,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* Vidéos des campagnes animées demandées */
   function requestedCampaignVideo(c){
     var videos = {
-      70: {src:"animation/val.mp4", label:"Val Thorens"},
       1: {src:"https://raw.githubusercontent.com/christopheflorentin33-cloud/pub/main/animation/ce%CC%81sar.mp4", label:"César"},
       26: {src:"animation/gaci.mp4", label:"GACI"},
       18: {src:"animation/Horace.mp4", label:"Horace"},
