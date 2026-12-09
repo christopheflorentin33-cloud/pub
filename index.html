@@ -236,13 +236,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     aspect-ratio:auto;
   }
   .hero-slide img{width:100%;height:100%;object-fit:cover;}
+  .hero-slide .hero-video-background{
+    position:absolute;
+    inset:-24px;
+    width:calc(100% + 48px);
+    height:calc(100% + 48px);
+    object-fit:cover;
+    filter:blur(24px) saturate(.78) brightness(.78);
+    opacity:.9;
+    pointer-events:none;
+  }
   .hero-slide .hero-video{
+    position:relative;
+    z-index:1;
     display:block;
     width:80%;
     height:100%;
     margin:0 auto;
     object-fit:contain;
-    background:var(--ink);
+    background:transparent;
     transform:none;
     transform-origin:center center;
   }
@@ -2138,7 +2150,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* Accueil */
   function renderHome(){
     var heroSlides = [
-      {label:"Val Thorens",src:"animation/valxl.mp4"},
       {label:"Horace",src:"animation/horacexl.mp4"},
       {label:"Dalton Smokehouse",src:"animation/daltonxl.mp4"},
       {label:"Bière",src:"animation/bierexl.mp4"},
@@ -2150,7 +2161,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var slides = heroSlides.map(function(slide,i){
       return '<div class="hero-slide' + (i === 0 ? ' active' : '') +
         '" data-slide="' + i + '">' +
-        '<video class="hero-video" muted playsinline preload="' + (i === 0 ? 'auto' : 'none') + '"' +
+        '<video class="hero-video-background" muted playsinline preload="none" aria-hidden="true" tabindex="-1">' +
+        '<source src="' + slide.src + '" type="video/mp4"></video>' +
+        '<video class="hero-video" muted playsinline preload="none"' +
         (i === 0 ? ' autoplay' : '') +
         (slide.fallback ? ' data-fallback="' + slide.fallback + '"' : '') +
         ' aria-label="' + slide.label + '">' +
@@ -2197,13 +2210,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         '<div id="campaign-grid" class="campaign-grid">' + cards + '</div>' +
       '</section>';
 
-    /* Aucun bouton global « Campagne animée » au-dessus des filtres :
-       les mentions restent uniquement dans les vignettes de campagnes. */
-    app.querySelectorAll("a,button").forEach(function(el){
-      if(el.closest(".campaign-card")) return;
-      if((el.textContent || "").trim().toLowerCase() === "campagne animée") el.remove();
-    });
-
     initFilters("home");
     initHero(heroSlides.length);
   }
@@ -2222,23 +2228,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
 
     function playCurrent(){
-      var video = slides[idx].querySelector("video");
+      var activeSlide = slides[idx];
+      var video = activeSlide && activeSlide.querySelector(".hero-video");
+      var backgroundVideo = activeSlide && activeSlide.querySelector(".hero-video-background");
       if(!video) return;
 
-      /* Prépare la vidéo active et la suivante, sans charger les six d'un coup. */
+      /* Prépare les deux couches de la vidéo active et les couches suivantes. */
       prepareVideo(video);
+      prepareVideo(backgroundVideo);
       var nextIndex = (idx + 1) % count;
-      var nextVideo = slides[nextIndex] && slides[nextIndex].querySelector("video");
-      prepareVideo(nextVideo);
+      var nextSlide = slides[nextIndex];
+      prepareVideo(nextSlide && nextSlide.querySelector(".hero-video"));
+      prepareVideo(nextSlide && nextSlide.querySelector(".hero-video-background"));
 
       video.currentTime = 0;
+      if(backgroundVideo) backgroundVideo.currentTime = 0;
       var attempt = video.play();
       if(attempt && typeof attempt.catch === "function") attempt.catch(function(){});
+      if(backgroundVideo){
+        var backgroundAttempt = backgroundVideo.play();
+        if(backgroundAttempt && typeof backgroundAttempt.catch === "function") backgroundAttempt.catch(function(){});
+      }
     }
 
     function show(n){
-      var previous = slides[idx] && slides[idx].querySelector("video");
-      if(previous && previous !== (slides[(n + count) % count] && slides[(n + count) % count].querySelector("video"))) previous.pause();
+      var previousSlide = slides[idx];
+      var nextSlide = slides[(n + count) % count];
+      var previous = previousSlide && previousSlide.querySelector(".hero-video");
+      var previousBackground = previousSlide && previousSlide.querySelector(".hero-video-background");
+      if(previousSlide !== nextSlide){
+        if(previous) previous.pause();
+        if(previousBackground) previousBackground.pause();
+      }
       idx = (n + count) % count;
       slides.forEach(function(slide,i){slide.classList.toggle("active",i === idx);});
       dots.forEach(function(dot,i){dot.classList.toggle("active",i === idx);});
@@ -2246,7 +2267,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
 
     slides.forEach(function(slide,i){
-      var video = slide.querySelector("video");
+      var video = slide.querySelector(".hero-video");
       if(!video) return;
       video.addEventListener("ended",function(){if(i === idx) show(idx + 1);});
       video.addEventListener("error",function(){
@@ -2254,7 +2275,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         if(fallback && !video.dataset.fallbackTried){
           video.dataset.fallbackTried = "true";
           var source = video.querySelector("source");
-          if(source){ source.src = fallback; video.load(); return; }
+          var background = slides[i].querySelector(".hero-video-background");
+          var backgroundSource = background && background.querySelector("source");
+          if(source){
+            source.src = fallback;
+            video.load();
+            if(backgroundSource){ backgroundSource.src = fallback; background.load(); }
+            return;
+          }
         }
         if(i === idx) window.setTimeout(function(){if(i === idx) show(idx + 1);},500);
       });
