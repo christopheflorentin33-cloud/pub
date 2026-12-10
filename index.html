@@ -859,6 +859,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   var CAMPAIGNS = [
     {
+      id:71,
+      slug:"nicolas-feuillatte",
+      category:["marques","alimentation","luxe"],
+      title:"Nicolas Feuillatte",
+      sector:"Luminescence.",
+      vignette:"images/vignettes/campagne_71_vignette.jpg",
+      visuels:[
+        {num:1,ratio:"portrait",src:"images/campagne_71/campagne_71_visuel_1.jpg"},
+        {num:2,ratio:"portrait",src:"images/campagne_71/campagne_71_visuel_2.jpg"},
+        {num:3,ratio:"portrait",src:"images/campagne_71/campagne_71_visuel_3.jpg"},
+        {num:4,ratio:"paysage",src:"images/campagne_71/campagne_71_visuel_4.jpg"},
+        {num:5,ratio:"paysage",src:"images/campagne_71/campagne_71_visuel_5.jpg"},
+        {num:6,ratio:"paysage",src:"images/campagne_71/campagne_71_visuel_6.jpg"}
+      ]
+    },
+    {
       id:68,
       slug:"val-thorens",
       category:["sport","loisirs"],
@@ -1651,6 +1667,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   // Briefs de création autonome : intentions personnelles, non commanditées.
   var CREATIVE_BRIEFS = {
+  "71": {
+    "Contexte": "Dans l’univers très codifié des champagnes de prestige, Nicolas Feuillatte peut sublimer ses cuvées millésimées grâce à un territoire visuel poétique et sensoriel à l’approche des fêtes d'hiver.",
+    "Problématique de communication": "Comment incarner visuellement l’enchantement des célébrations nocturnes et l’ancrage rémois de la maison tout en renforçant le caractère iconique du flacon ?",
+    "Objectif créatif": "Associer la Cuvée Spéciale à la féerie lumineuse, traduite par des reflets capturés au cœur du verre et des mises en scène épurées qui évoquent la magie des temps forts de l’hiver.",
+    "Parti pris créatif": "Faire du flacon un prisme de lumière sur fond bleu nuit : projections de la cathédrale de Reims, aurores boréales et nuit étoilée se reflètent sur le verre, soulignés par un halo chaleureux et la signature « Luminescence ».",
+    "Déclinaisons envisagées": "Déployer cette série visuelle cohérente en affichage portrait, presse magazine, PLV caviste, caisson lumineux hôtelier et formats digitaux animés."
+  },
   "68": {
     "Contexte": "Plus haute station d’Europe, Val Thorens incarne une expérience de glisse et de haute montagne singulière au cœur des 3 Vallées.",
     "Problématique de communication": "Comment affirmer le caractère hors norme de la station tout en mettant en avant la diversité des émotions vécues en altitude ?",
@@ -2174,6 +2197,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* Accueil */
   function renderHome(){
     var heroSlides = [
+      {label:"Nicolas Feuillatte",src:"animation/feuillattexl.mp4"},
       {label:"Val Thorens",src:"animation/valxl.mp4"},
       {label:"Horace",src:"animation/horacexl.mp4"},
       {label:"Dalton Smokehouse",src:"animation/daltonxl.mp4"},
@@ -2216,7 +2240,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         '<div class="card-meta"><span class="num">' +
         num + ' / ' + homeCampaigns.length +
         '</span><h3>' + c.title +
-        ([68,66,62,45,21,18,1,26,39,16].indexOf(c.id) > -1 ? '<span class="tag-anim">campagne animée</span>' : '') +
+        ([71,68,66,62,45,21,18,1,26,39,16].indexOf(c.id) > -1 ? '<span class="tag-anim">campagne animée</span>' : '') +
         '</h3><p>' + (c.homeSector || c.sector) + '</p></div></a>';
     }).join("");
 
@@ -2327,6 +2351,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* Vidéos des campagnes animées demandées */
   function requestedCampaignVideo(c){
     var videos = {
+      71: {src:"animation/feuillatte.mp4", label:"Nicolas Feuillatte"},
       68: {src:"animation/val.mp4", label:"Val Thorens"},
       1: {src:"https://raw.githubusercontent.com/christopheflorentin33-cloud/pub/main/animation/ce%CC%81sar.mp4", label:"César"},
       26: {src:"animation/gaci.mp4", label:"GACI"},
